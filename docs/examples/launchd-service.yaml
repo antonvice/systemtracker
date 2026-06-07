@@ -1,0 +1,16 @@
+id: my-launchd-service
+name: My Launchd Service
+group: macOS
+kind: launchd
+cwd: /tmp
+label: com.example.service
+start: launchctl kickstart -k gui/$(id -u)/com.example.service
+stop: launchctl bootout gui/$(id -u)/com.example.service
+status: launchctl print gui/$(id -u)/com.example.service
+commands:
+  - id: install
+    label: Bootstrap plist
+    run: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.service.plist
+  - id: list
+    label: Launchctl list
+    run: launchctl list | grep com.example || true

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MsixPackagingToolTemplate
+    xmlns="http://schemas.microsoft.com/msix/packaging/msixpackagingtool/template/2022">
+    <Settings
+        AllowTelemetry="false"
+        ApplyACLsToPackageFiles="true"
+        GenerateCommandLineFile="true"
+        AllowPromptForPassword="false">
+    </Settings>
+    <Installer
+        Path="systemtracker"
+        Arguments=""
+        InstallLocation="C:\Program Files\Anton Vice\SystemTracker">
+    </Installer>
+    <PackageInformation
+        PackageName="SystemTracker"
+        PackageDisplayName="SystemTracker"
+        PublisherName="CN=Anton Vice"
+        PublisherDisplayName="Anton Vice"
+        Version="0.1.0.0"
+        PackageDescription="Native service HUD for local and remote long-running jobs">
+        <Capabilities>
+            <Capability Name="runFullTrust" />
+            
+        </Capabilities>
+        <Applications>
+            <Application
+                Id="com.antonvice.systemtracker"
+                Description="Native service HUD for local and remote long-running jobs"
+                DisplayName="SystemTracker"
+                ExecutableName="systemtracker"
+                EntryPoint="Windows.FullTrustApplication">
+                
+            </Application>
+        </Applications>
+        <Resources>
+            <Resource Language="en-us" />
+        </Resources>
+        <Dependencies>
+            <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.19041.0" />
+        </Dependencies>
+        <Properties>
+            <Framework>false</Framework>
+            <DisplayName>SystemTracker</DisplayName>
+            <PublisherDisplayName>Anton Vice</PublisherDisplayName>
+            <Description>Native service HUD for local and remote long-running jobs</Description>
+            <Logo>Assets\AppIcon.png</Logo>
+        </Properties>
+    </PackageInformation>
+    <SaveLocation PackagePath="systemtracker.msix" />
+    <PackageIntegrity>
+        <CertificatePath></CertificatePath>
+    </PackageIntegrity>
+</MsixPackagingToolTemplate>

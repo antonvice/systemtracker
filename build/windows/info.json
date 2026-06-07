@@ -1,0 +1,15 @@
+{
+	"fixed": {
+		"file_version": "0.1.0"
+	},
+	"info": {
+		"0000": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "Anton Vice",
+			"FileDescription": "Native service HUD for local and remote long-running jobs",
+			"LegalCopyright": "© 2026, My Company",
+			"ProductName": "SystemTracker",
+			"Comments": "This is a comment"
+		}
+	}
+}

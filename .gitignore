@@ -1,0 +1,21 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+.task
+bin
+coverage.out
+
+frontend/dist/*
+!frontend/dist/.gitkeep
+frontend/node_modules
+
+# Local, live manifests often contain machine paths, host aliases, drive IDs,
+# and operational commands. Commit sanitized examples under docs/examples.
+services/*.yaml
+!services/*.example.yaml
+!services/.gitkeep
+
+build/linux/appimage/build
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe

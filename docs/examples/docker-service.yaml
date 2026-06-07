@@ -1,0 +1,17 @@
+id: my-docker-service
+name: My Docker Service
+group: Docker
+kind: docker
+cwd: /tmp
+container: my-container-name
+start: docker start my-container-name
+stop: docker stop my-container-name
+status: docker inspect -f '{{.State.Status}}' my-container-name
+logs: docker logs -f --tail 200 my-container-name
+commands:
+  - id: ps
+    label: Docker ps
+    run: docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+  - id: inspect
+    label: Inspect
+    run: docker inspect my-container-name

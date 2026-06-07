@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="/style.css"/>
+    <title>SystemTracker</title>
+</head>
+<body>
+<div id="app" class="shell">
+    <header class="topbar">
+        <div>
+            <div class="eyebrow">SystemTracker</div>
+            <h1 id="service-title">Service HUD</h1>
+        </div>
+        <div class="topbar-meta">
+            <span id="services-dir">services/</span>
+            <div class="tabs">
+                <button id="tab-services" class="tab is-active">Services</button>
+                <button id="tab-gpu" class="tab">GPU Jobs</button>
+            </div>
+            <button id="refresh" class="button button-small">Refresh</button>
+        </div>
+    </header>
+
+    <main id="services-view" class="workspace">
+        <aside class="sidebar">
+            <div class="panel-heading">
+                <span>Services</span>
+                <span id="service-count" class="count">0</span>
+            </div>
+            <div id="service-list" class="service-list"></div>
+        </aside>
+
+        <section class="main-stage">
+            <div class="log-toolbar">
+                <div id="selected-meta" class="selected-meta">Select a service</div>
+                <div class="toolbar-actions">
+                    <input id="log-search" class="search" placeholder="Filter logs" />
+                    <button id="pause-logs" class="button button-small">Pause</button>
+                    <button id="clear-logs" class="button button-small">Clear</button>
+                </div>
+            </div>
+            <div id="log-view" class="log-view" aria-live="polite"></div>
+            <div class="terminal-shell">
+                <div class="terminal-heading">
+                    <span>Terminal</span>
+                    <div>
+                        <button id="terminal-open" class="button button-small">Open</button>
+                        <button id="terminal-close" class="button button-small">Close</button>
+                    </div>
+                </div>
+                <div id="terminal" class="terminal"></div>
+            </div>
+        </section>
+
+        <aside class="actions">
+            <div class="panel-heading">
+                <span>Commands</span>
+                <span id="status-pill" class="status status-unknown">unknown</span>
+            </div>
+            <div class="action-grid">
+                <button id="start" class="button button-green">Start</button>
+                <button id="stop" class="button button-red">Stop</button>
+                <button id="restart" class="button button-yellow">Restart</button>
+                <button id="install" class="button button-blue">Install</button>
+                <button id="status" class="button button-blue">Status</button>
+            </div>
+            <div id="custom-commands" class="custom-commands"></div>
+            <div class="danger-zone">
+                <button id="delete-service" class="button button-small button-red">Delete manifest</button>
+            </div>
+            <pre id="command-output" class="command-output"></pre>
+        </aside>
+    </main>
+
+    <main id="gpu-view" class="gpu-workspace" hidden>
+        <section class="gpu-panel gpu-status-panel">
+            <div class="panel-heading">
+                <span>GPUBox Status</span>
+                <span id="gpu-online" class="status status-unknown">unknown</span>
+            </div>
+            <div class="gpu-metrics">
+                <div class="metric"><span>GPU</span><strong id="gpu-name">offline</strong></div>
+                <div class="metric"><span>VRAM</span><strong id="gpu-vram">-</strong></div>
+                <div class="metric"><span>GPU Util</span><strong id="gpu-util">-</strong></div>
+                <div class="metric"><span>CPU Cores</span><strong id="gpu-cpu">-</strong></div>
+                <div class="metric"><span>RAM Free</span><strong id="gpu-ram">-</strong></div>
+                <div class="metric"><span>Load</span><strong id="gpu-load">-</strong></div>
+            </div>
+            <pre id="gpu-status-detail" class="gpu-status-detail"></pre>
+        </section>
+
+        <section class="gpu-panel gpu-create-panel">
+            <div class="panel-heading">
+                <span>New Job</span>
+                <button id="gpu-create" class="button button-small button-green">Create</button>
+            </div>
+            <div class="gpu-form">
+                <label>Name<input id="gpu-job-name" placeholder="Train hands model"></label>
+                <label>Local repo path<input id="gpu-job-path" placeholder="/Users/antonvice/Documents/project"></label>
+                <label>Project<input id="gpu-job-project" placeholder="defaults to folder name"></label>
+                <label>Command<textarea id="gpu-job-command" placeholder="uv run python train.py --epochs 10"></textarea></label>
+            </div>
+        </section>
+
+        <section class="gpu-panel gpu-jobs-panel">
+            <div class="panel-heading">
+                <span>Jobs</span>
+                <button id="gpu-refresh" class="button button-small">Refresh</button>
+            </div>
+            <div id="gpu-jobs" class="gpu-jobs"></div>
+        </section>
+
+        <section class="gpu-panel gpu-log-panel">
+            <div class="panel-heading">
+                <span id="gpu-log-title">Job Output</span>
+                <div class="toolbar-actions">
+                    <button id="gpu-output-open" class="button button-small">Open Output</button>
+                    <button id="gpu-stop" class="button button-small button-red">Stop Job</button>
+                </div>
+            </div>
+            <div id="gpu-output-path" class="gpu-output-path">Select a job to see its output folder.</div>
+            <pre id="gpu-log" class="gpu-log">Select a job to inspect logs.</pre>
+        </section>
+    </main>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

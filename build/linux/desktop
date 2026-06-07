@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=SystemTracker
+Comment=Native service HUD for local and remote long-running jobs
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/systemtracker %u
+Terminal=false
+Type=Application
+Icon=systemtracker
+Categories=Utility;
+StartupWMClass=systemtracker
+
+ 
